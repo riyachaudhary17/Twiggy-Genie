@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f5ef">
+    <title>Genie — Twiggy</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main id="welcome" class="welcome">
+      <section class="welcome-card">
+        <a class="brand" href="/" aria-label="Twiggy Genie home"><span class="brand-mark">t</span> twiggy<span class="brand-light">genie</span></a>
+        <div class="welcome-copy">
+          <span class="eyebrow">YOUR FOOD, YOUR WAY</span>
+          <h1>A little magic.<br><em>A lot of good food.</em></h1>
+          <p>Tell Genie what you're craving. We'll find something delicious, check your preferences, and let you decide before anything gets ordered.</p>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <div class="art-sun"></div><div class="art-plate"><span>🥘</span></div>
+          <span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✦</span>
+          <span class="art-note">made with<br>a little genie magic</span>
+        </div>
+        <div class="signin-panel">
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab active" data-mode="demo">Try the demo</button>
+            <button type="button" class="auth-tab" data-mode="register">Create account</button>
+            <button type="button" class="auth-tab" data-mode="login">Log in</button>
+          </div>
+          <form id="auth-form">
+            <label id="name-field" class="form-field">Your name<input name="name" autocomplete="name" placeholder="Riya"></label>
+            <label id="email-field" class="form-field hidden">Email<input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+            <label id="password-field" class="form-field hidden">Password<input name="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"></label>
+            <div class="profile-fields">
+              <label class="form-field">Eating style
+                <select name="diet">
+                  <option value="veg">Vegetarian</option>
+                  <option value="jain">Jain</option>
+                  <option value="eggetarian">Eggetarian</option>
+                  <option value="nonveg">Non-vegetarian</option>
+                </select>
+              </label>
+              <label class="form-field">Your city
+                <select name="city">
+                  <option>Bengaluru</option><option>Mumbai</option><option>Delhi</option>
+                  <option>Hyderabad</option><option>Chennai</option><option>Pune</option>
+                </select>
+              </label>
+              <label class="form-field">Usual budget <span class="input-affix"><span>₹</span><input name="budget" type="number" value="500" min="1" max="100000"></span></label>
+              <label class="form-field address-field">Delivery address<input name="address" autocomplete="street-address" placeholder="Street, area, landmark"></label>
+              <button id="use-location" class="location-button" type="button">⌖ Use my current location for a better ETA</button>
+              <p id="location-status" class="location-status" aria-live="polite"></p>
+              <fieldset class="allergen-field">
+                <legend>Allergies <span>choose any</span></legend>
+                <label><input type="checkbox" name="allergens" value="peanut"> Peanuts</label>
+                <label><input type="checkbox" name="allergens" value="dairy"> Dairy</label>
+                <label><input type="checkbox" name="allergens" value="gluten"> Gluten</label>
+                <label><input type="checkbox" name="allergens" value="soy"> Soy</label>
+                <label><input type="checkbox" name="allergens" value="shellfish"> Shellfish</label>
+                <label><input type="checkbox" name="allergens" value="tree_nut"> Tree nuts</label>
+              </fieldset>
+            </div>
+            <button id="submit-auth" class="button button-dark button-wide" type="submit">Start exploring <span>↗</span></button>
+          </form>
+          <p id="auth-error" class="form-error" role="alert"></p>
+          <p class="privacy-note">Your preferences stay yours. Genie never places an order without your say-so.</p>
+        </div>
+      </section>
+      <footer class="welcome-footer"><span>Thoughtful ordering, with Twiggy.</span><span>Made for your cravings <span class="heart">♥</span></span></footer>
+    </main>
+
+    <div id="app" class="app hidden">
+      <header class="topbar">
+        <a class="brand" href="/"><span class="brand-mark">t</span> twiggy<span class="brand-light">genie</span></a>
+        <div class="topbar-center"><span class="status-dot"></span> Genie is ready <span class="topbar-divider">·</span><span id="city-label">Bengaluru</span></div>
+        <div class="topbar-actions"><button id="profile-button" class="profile-pill" type="button"><span id="avatar">R</span><span id="profile-name">Riya</span><span class="chevron">⌄</span></button><button id="logout" class="icon-button" type="button" aria-label="Log out">↗</button></div>
+      </header>
+      <main class="workspace">
+        <section class="chat-column">
+          <div class="chat-heading">
+            <div><span class="eyebrow">YOUR PERSONAL FOOD ASSISTANT</span><h1>What sounds good?</h1><p>Tell me what you're craving. I'll take it from there.</p></div>
+            <div class="today-tag"><span>✳</span> Good food, good mood</div>
+          </div>
+          <div id="messages" class="messages" aria-live="polite">
+            <article class="message genie-message">
+              <div class="message-avatar">✳</div>
+              <div class="message-content"><div class="message-meta">GENIE <span>just now</span></div><div class="message-bubble">Hey there! What are you in the mood for? Try something like <button class="inline-prompt" data-prompt="Something spicy under ₹300">“something spicy under ₹300”</button> — I'll make sure it fits your preferences.</div></div>
+            </article>
+          </div>
+          <div class="suggestion-row">
+            <button class="suggestion" data-prompt="A spicy dinner under ₹300">🌶️ <span>Something spicy</span></button>
+            <button class="suggestion" data-prompt="A light, healthy lunch">🥗 <span>Light & healthy</span></button>
+            <button class="suggestion" data-prompt="Paneer biryani">🍚 <span>Paneer biryani</span></button>
+          </div>
+          <form id="chat-form" class="composer">
+            <button id="voice-input" class="voice-button" type="button" aria-label="Speak to Genie">🎙</button>
+            <textarea id="chat-input" rows="1" placeholder="Tell me what you're craving…" aria-label="Message Genie"></textarea>
+            <button id="voice-toggle" class="voice-button voice-toggle" type="button" aria-label="Turn voice replies on" aria-pressed="false">🔊</button>
+            <button id="send-button" type="submit" aria-label="Send message"><span>↑</span></button>
+            <div class="composer-caption"><span><i></i> Your diet and allergies are always protected</span><span>Enter to send · Shift + Enter for a new line</span></div>
+          </form>
+        </section>
+
+        <aside class="side-column">
+          <section class="cart-card">
+            <div class="card-heading"><div><span class="eyebrow">THE GOOD STUFF</span><h2>Your cart <span id="cart-count" class="count-badge">0</span></h2></div><span class="cart-spark">✳</span></div>
+            <div id="cart-items" class="cart-items"><div class="empty-cart"><span>🛍️</span><strong>Good things go here</strong><p>Your picks will show up here as we chat.</p></div></div>
+            <div id="cart-summary" class="cart-summary hidden"><div><span>Subtotal</span><strong id="cart-total">₹0</strong></div><div><span>Delivery estimate</span><span id="cart-eta">—</span></div><button id="checkout-button" class="button button-dark button-wide" type="button">Review & confirm <span>→</span></button><p class="checkout-note">Nothing is ordered until you say yes.</p></div>
+          </section>
+          <section class="safety-card"><div class="safety-icon">✓</div><div><strong>Your preferences, protected</strong><p id="safety-copy">Diet and allergy checks happen before anything reaches your cart.</p></div></section>
+          <section id="order-card" class="order-card hidden"><div class="card-heading"><div><span class="eyebrow">ON ITS WAY</span><h2>Order status</h2></div><span class="status-dot"></span></div><div id="order-status"></div></section>
+          <section class="group-card">
+            <div class="card-heading"><div><span class="eyebrow">GOOD FOOD, TOGETHER</span><h2>Group order</h2></div><span>↗</span></div>
+            <p class="group-intro">Share a link so friends in your city can add their own safe picks.</p>
+            <button id="create-group" class="button button-dark button-wide" type="button">Start a group order</button>
+            <div id="group-active" class="hidden">
+              <div class="share-row"><input id="group-link" readonly aria-label="Group invite link"><button id="copy-group-link" type="button">Copy</button></div>
+              <p id="group-summary" class="group-summary"></p>
+              <div class="group-menu-controls">
+                <select id="group-restaurant" aria-label="Choose a restaurant"><option value="">Choose a restaurant</option></select>
+                <button id="load-group-menu" class="button button-outline button-wide" type="button">Browse safe menu</button>
+              </div>
+              <div id="group-menu" class="group-menu"></div>
+              <div id="group-cart" class="group-cart"></div>
+              <button id="group-checkout" class="button button-dark button-wide hidden" type="button">Review group order</button>
+            </div>
+          </section>
+          <section class="how-card"><span class="eyebrow">HOW GENIE WORKS</span><div class="how-step"><span>01</span><p>Tell me what you're craving</p></div><div class="how-step"><span>02</span><p>I check every preference</p></div><div class="how-step"><span>03</span><p>You approve before we order</p></div></section>
+          <div class="side-footer">A little magic, a lot of care. <span>♥</span></div>
+        </aside>
+      </main>
+      <div id="toast" class="toast" role="status"></div>
+    </div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
