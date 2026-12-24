@@ -1,14 +1,17 @@
 import Database from "better-sqlite3";
 import { randomBytes, scryptSync, timingSafeEqual, createHash } from "node:crypto";
 import { mkdirSync } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dataDirectory = path.join(root, "data");
-mkdirSync(dataDirectory, { recursive: true });
+const databasePath = process.env.TWIGGY_DB_PATH
+  ?? (process.env.VERCEL ? path.join(os.tmpdir(), "twiggy.sqlite") : path.join(dataDirectory, "twiggy.sqlite"));
+mkdirSync(path.dirname(databasePath), { recursive: true });
 
-export const db = new Database(path.join(dataDirectory, "twiggy.sqlite"));
+export const db = new Database(databasePath);
 db.pragma("journal_mode = WAL");
 db.pragma("foreign_keys = ON");
 

@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "index.js": {
+      "includeFiles": ["public/**", "data/twiggy_genie_v1/**"]
+    }
+  }
+}
